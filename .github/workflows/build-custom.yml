@@ -1,0 +1,35 @@
+name: Build custom INAV firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Flight controller target
+        required: true
+        type: string
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get -y install ninja-build ruby
+
+      - name: Configure
+        run: cmake -S . -B build -G Ninja
+
+      - name: Build firmware
+        env:
+          TARGET: ${{ inputs.target }}
+        run: ninja -C build -j$(nproc) "$TARGET"
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: INAV-${{ inputs.target }}
+          path: build/*.hex
+          if-no-files-found: error
