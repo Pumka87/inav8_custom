@@ -160,6 +160,8 @@
 #define USE_PINIOBOX
 #define PINIO1_PIN                  PD10  // 2xCamera switcher
 
+#define PINIO2_PIN PD15  // S6 digital output
+
 #define DEFAULT_FEATURES            (FEATURE_OSD | FEATURE_TELEMETRY | FEATURE_CURRENT_METER | FEATURE_VBAT | FEATURE_TX_PROF_SEL | FEATURE_BLACKBOX)
 #define CURRENT_METER_SCALE         250 // 250mV per 1A
 #define VBAT_SCALE_DEFAULT          1100
