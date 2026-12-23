@@ -174,7 +174,7 @@
 #define TARGET_IO_PORTD 0xffff
 #define TARGET_IO_PORTE 0xffff
 
-#define MAX_PWM_OUTPUT_PORTS        10
+#define MAX_PWM_OUTPUT_PORTS        9
 #define USE_DSHOT
 #define USE_ESC_SENSOR
 
